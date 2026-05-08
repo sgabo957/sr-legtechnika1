@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galéria - SR LÉGTECHNIKA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Galéria specifikus stílusok */
+    .gallery-container {
+      padding: 2rem 0;
+    }
+    .gallery-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0.8rem;
+    }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .back-link {
+      margin-top: 1rem;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Vissza a főoldalra">
+        <img src="logo.jpg" alt="SR-LÉGTECHNIKA logó" class="logo__img">
+        <span class="logo__text">SR-<span class="accent">LÉGTECHNIKA</span></span>
+      </a>
+      <a href="index.html" class="btn btn--sm btn--outline">Vissza a főoldalra</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container gallery-container">
+      <div class="gallery-header">
+        <h2>Referenciáink</h2>
+        <p>Tekintse meg projektjeinkről készült fotókat.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="1.jpg" alt="Referencia fotó 1">
+        <img src="2.jpg" alt="Referencia fotó 2">
+        <img src="3.jpg" alt="Referencia fotó 3">
+        <img src="4.jpg" alt="Referencia fotó 4">
+        <img src="5.jpg" alt="Referencia fotó 5">
+        <img src="6.jpg" alt="Referencia fotó 6">
+        <img src="7.jpg" alt="Referencia fotó 7">
+        <img src="8.jpg" alt="Referencia fotó 8">
+        <img src="9.jpg" alt="Referencia fotó 9">
+        <img src="10.jpg" alt="Referencia fotó 10">
+        <img src="11.jpg" alt="Referencia fotó 11">
+        <img src="12.jpg" alt="Referencia fotó 12">
+        <img src="13.jpg" alt="Referencia fotó 13">
+        <img src="14.jpg" alt="Referencia fotó 14">
+        <img src="15.jpg" alt="Referencia fotó 15">
+        <img src="16.jpg" alt="Referencia fotó 16">
+        <img src="17.jpg" alt="Referencia fotó 17">
+        <img src="18.jpg" alt="Referencia fotó 18">
+        <img src="19.jpg" alt="Referencia fotó 19">
+        <img src="20.jpg" alt="Referencia fotó 20">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> SR-LÉGTECHNIKA. Minden jog fenntartva.</p>
+      <nav aria-label="Alsó menü">
+        <a href="index.html#about">Rólunk</a>
+        <a href="index.html#services">Szolgáltatások</a>
+        <a href="index.html#contact">Kapcsolat</a>
+        <a href="#">Adatkezelés</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a href="#" id="back-to-top" class="back-to-top" role="button" aria-label="Vissza a lap tetejére">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <script>
+    // Az évszám frissítése
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Vissza a tetejére gomb logikája
+    const backToTopButton = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) { // Megjelenik 300px görgetés után
+        backToTopButton.classList.add('show');
+      } else {
+        backToTopButton.classList.remove('show');
+      }
+    });
+
+    backToTopButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+  </script>
+</body>
+</html>
